@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142d4e">
+  <meta name="description" content="NEXORA — سوق الجزائر الذكي للبيع والشراء">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/static/style.css">
+  <title>NEXORA | سوق الجزائر</title>
+</head>
+<body>
+<header class="top">
+  <div class="topline">
+    <a class="brand" href="#"><span class="brand-mark">N</span><span>NEXORA</span></a>
+    <button class="location" id="locationBtn">⌖ الجزائر <span>⌄</span></button>
+    <button class="account" id="accountBtn">حسابي</button>
+  </div>
+  <div class="searchbar">
+    <span>⌕</span><input id="search" placeholder="ابحث عن منتج، سيارة، عقار..." autocomplete="off">
+    <button id="searchBtn">بحث</button>
+  </div>
+  <nav class="quick">
+    <a href="#deals">عروض اليوم</a><a href="#categories">الأقسام</a><a href="#latest">أحدث الإعلانات</a><a href="#sell">بع معنا</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">السوق الجزائري، بطريقة أذكى</span>
+      <h1>كل ما تبحث عنه.<br><em>في مكان واحد.</em></h1>
+      <p>اكتشف آلاف الفرص للبيع والشراء، من السيارات والعقارات إلى الإلكترونيات وأكثر.</p>
+      <button class="primary" onclick="document.getElementById('latest').scrollIntoView({behavior:'smooth'})">اكتشف المنتجات <b>←</b></button>
+    </div>
+    <div class="hero-art"><div class="orb"></div><div class="hero-card card-one">🚗<small>سيارات</small></div><div class="hero-card card-two">📱<small>إلكترونيات</small></div><div class="hero-card card-three">🏡<small>عقارات</small></div><div class="hero-badge">NEXORA<br><small>سوق بلا حدود</small></div></div>
+  </section>
+
+  <section class="section" id="categories">
+    <div class="section-head"><div><span class="eyebrow">تسوّق حسب اهتمامك</span><h2>الأقسام الرئيسية</h2></div><span class="muted">كل الفئات في مكان واحد</span></div>
+    <div id="categoriesGrid" class="categories"></div>
+  </section>
+
+  <section class="promo" id="deals">
+    <div><span class="eyebrow light">فرص تستحق الاكتشاف</span><h2>اعثر على صفقتك القادمة</h2><p>ابحث، قارن، وتواصل مباشرة مع البائع.</p></div>
+    <div class="promo-symbol">✦</div>
+  </section>
+
+  <section class="section" id="latest">
+    <div class="section-head"><div><span class="eyebrow">مختارة من السوق</span><h2>أحدث الإعلانات</h2></div><div class="filters"><select id="wilaya"><option value="">كل الولايات</option><option>الجزائر</option><option>وهران</option><option>قسنطينة</option><option>البليدة</option><option>سطيف</option><option>تيزي وزو</option></select><select id="sort"><option value="newest">الأحدث</option><option value="price_asc">السعر: الأقل</option><option value="price_desc">السعر: الأعلى</option></select></div></div>
+    <div id="productGrid" class="products"><div class="loading">جارٍ تحميل الإعلانات...</div></div>
+    <p id="empty" class="empty" hidden>لا توجد نتائج مطابقة. جرّب تغيير البحث أو الفلاتر.</p>
+  </section>
+
+  <section class="sell" id="sell">
+    <div><span class="eyebrow">لديك شيء للبيع؟</span><h2>حوّل أغراضك إلى فرصة.</h2><p>انشر إعلانك على NEXORA وابدأ الوصول إلى المشترين.</p></div>
+    <button class="primary" id="openSell">＋ أضف إعلاناً مجانياً</button>
+  </section>
+</main>
+<footer><div class="footer-brand">NEXORA</div><p>سوق الجزائر الذكي للبيع والشراء.</p><div class="footer-links"><a href="#categories">الأقسام</a><a href="#sell">أضف إعلاناً</a><a href="#">سياسة الخصوصية</a><a href="#">شروط الاستخدام</a></div><small>© 2026 NEXORA. جميع الحقوق محفوظة.</small></footer>
+
+<div class="modal" id="productModal"><div class="modal-box"><button class="close" data-close="productModal">×</button><div id="productDetail"></div></div></div>
+<div class="modal" id="sellModal"><div class="modal-box"><button class="close" data-close="sellModal">×</button><span class="eyebrow">ابدأ البيع</span><h2>أضف إعلانك</h2><form id="sellForm">
+  <label>عنوان الإعلان<input name="title" required minlength="3" placeholder="مثلاً: هاتف iPhone 14"></label>
+  <div class="form-row"><label>السعر بالدينار<input name="price" type="number" min="1" required></label><label>القسم<select name="category" required><option>هواتف</option><option>سيارات</option><option>عقارات</option><option>إلكترونيات</option><option>أثاث</option><option>رياضة</option><option>ملابس</option><option>وظائف</option></select></label></div>
+  <label>الولاية<input name="wilaya" required placeholder="مثلاً: الجزائر"></label>
+  <label>الوصف<textarea name="description" rows="3" placeholder="اكتب تفاصيل المنتج..."></textarea></label>
+  <label>رابط صورة (اختياري)<input name="image_url" type="url" placeholder="https://..."></label>
+  <label>اسم البائع<input name="seller_name" required placeholder="اسمك"></label>
+  <label>رقم الهاتف<input name="phone" type="tel" placeholder="05xxxxxxxx"></label>
+  <button class="primary full" type="submit">نشر الإعلان</button><p class="form-note">نسخة تجريبية: النشر متاح للاختبار ولا يتضمن توثيق هوية البائع بعد.</p>
+</form></div></div>
+
+<div class="modal" id="accountModal"><div class="modal-box"><button class="close" data-close="accountModal">×</button><div id="accountContent"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="/static/app.js"></script>
+</body></html>

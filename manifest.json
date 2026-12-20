@@ -1,0 +1,12 @@
+{
+  "name": "NEXORA - سوق الجزائر",
+  "short_name": "NEXORA",
+  "description": "منصة الجزائر للبيع والشراء",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#142d4e",
+  "icons": []
+}
